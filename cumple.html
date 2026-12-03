@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#40142e">
+<title>Una sorpresa para ti ✨</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--cream:#fff2e1;--pink:#ff8bae;--gold:#ffda8b}
+body{margin:0;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 20% 5%,#8d2856 0,transparent 47%),radial-gradient(ellipse at 90% 85%,#674291 0,transparent 45%),#231326;color:var(--cream);font-family:system-ui,-apple-system,sans-serif;padding:24px 16px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffe8b5 1px,transparent 1px),radial-gradient(#ffacc4 1px,transparent 1px);background-size:57px 57px,83px 83px;background-position:0 0,20px 34px;opacity:.24}
+main{width:min(100%,520px);position:relative;text-align:center;padding:35px 22px 26px;background:linear-gradient(145deg,#fff1ed16,#f8c5e809);border:1px solid #ffdfcb49;border-radius:32px;box-shadow:0 25px 100px #13071988,inset 0 1px #ffffff28;backdrop-filter:blur(12px);z-index:2}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--gold);margin:0 0 16px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.04;margin:12px 0 16px}h1{font-size:clamp(2.7rem,10vw,4.7rem)}h1 em{color:var(--pink);font-style:italic;display:block}h2{font-size:2.5rem;color:var(--gold)}
+p{line-height:1.65;color:#fce7ee;margin:12px auto;max-width:38ch} .cake{font-size:76px;display:inline-block;filter:drop-shadow(0 10px 24px #ff8ca877);animation:float 3s ease-in-out infinite} @keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
+button{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(100deg,#ffdb8d,#ff9cb5);color:#441731;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #ff98b83d;min-height:52px;margin:12px 0 3px;width:100%;transition:transform .2s}button:active{transform:scale(.97)}button.secondary{color:#ffe7f1;border:1px solid #ffd1de59;background:#ffffff09;box-shadow:none}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffdf9a;outline-offset:3px}
+.small{font-size:.8rem;color:#e2b9d1}.step{display:none}.step.active{display:block;animation:appear .5s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.riddle{white-space:pre-line;font-family:Georgia,serif;font-size:clamp(1.13rem,4.8vw,1.43rem);line-height:1.65;border:1px dashed #ffc9b66b;padding:22px 14px;border-radius:22px;background:#1e102b4d;color:#fff4db}
+input,select,textarea{width:100%;background:#29172c;border:1px solid #ffcada64;color:#fff4f3;padding:13px;border-radius:13px;font:inherit;margin:7px 0 4px} textarea{min-height:125px;resize:vertical}label{display:block;text-align:left;font-size:.86rem;color:#ffdbbe;margin-top:12px}.feedback{min-height:24px;font-size:.88rem;color:#ffcfb3}.balloon{position:fixed;width:65px;height:85px;border-radius:50% 50% 46% 46%;background:radial-gradient(ellipse at 30% 23%,#ffffff90 0,transparent 25%),var(--c);box-shadow:inset -9px -10px 18px #54204139;z-index:1;opacity:.78;animation:sway 4s ease-in-out infinite alternate}.balloon:after{content:"";position:absolute;top:100%;left:50%;height:65px;border-left:1px solid #fbe0d0a1}.b1{left:4%;top:9%;--c:#e378a7;transform:rotate(-15deg)}.b2{right:4%;top:18%;--c:#edb968;animation-delay:-1s}.b3{left:7%;bottom:10%;--c:#ae86e0;animation-delay:-2s}.b4{right:5%;bottom:6%;--c:#f48d95;animation-delay:-3s}@keyframes sway{to{translate:0 -16px;rotate:7deg}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}.heart{color:#ff95b7;font-size:2rem}.progress{display:flex;justify-content:center;gap:7px;margin:22px auto 0}.progress i{height:5px;width:27px;border-radius:10px;background:#ffffff25}.progress i.on{background:#ffcb98}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div aria-hidden="true" class="balloon b1"></div><div aria-hidden="true" class="balloon b2"></div><div aria-hidden="true" class="balloon b3"></div><div aria-hidden="true" class="balloon b4"></div><canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+<section class="step active" id="welcome">
+<p class="eyebrow">Una misión especial · Regalo 01</p><div class="cake" aria-hidden="true">🎂</div>
+<h1>¡Feliz cumple,<em>Andrea!</em></h1>
+<p>Hoy la casa esconde algo especial para ti. Pero antes de abrir tu primer regalo, tendrás que demostrar tus habilidades de detective.</p>
+<p>¿Lista para comenzar esta pequeña aventura?</p><button id="start">¡Que empiece la fiesta! 🎉</button>
+<p class="small">Con mucho amor, de alguien que te quiere muchísimo.</p>
+</section>
+<section class="step" id="hunt">
+<p class="eyebrow">Misión 01 · Encuentra tu regalo</p><div class="cake" aria-hidden="true">🎁</div><h2>Tu primera pista</h2>
+<p class="riddle" id="riddle"></p><form id="guessForm"><label for="guess">¿Dónde crees que está?</label><input id="guess" placeholder="Escribe el escondite…" autocomplete="off" required><button>Comprobar respuesta ✨</button></form>
+<div id="feedback" class="feedback" aria-live="polite"></div><button class="secondary" id="hint">Necesito una ayudita</button>
+</section>
+<section class="step" id="found">
+<p class="eyebrow">¡Misión cumplida!</p><div class="cake" aria-hidden="true">🥳</div><h2>¡Lo has descubierto!</h2><p>Tu primer regalo te espera. Ve a buscarlo al lugar que acabas de adivinar.</p><p>Que este cumpleaños esté lleno de sonrisas, aventuras y momentos bonitos juntos. Te quiero.</p>
+<button id="opened">¡Encontré mi regalo! 💝</button></section>
+<section class="step" id="finish">
+<p class="eyebrow">El mejor día es el tuyo</p><div class="cake" aria-hidden="true">💖</div><h2>¡Feliz cumpleaños!</h2><p>Este es solo el comienzo de las sorpresas. Disfruta tu día, mi amor.</p><button id="again">Más confeti 🎊</button><p class="small">Hecho especialmente para ti.</p>
+</section>
+<section class="step" id="setup">
+<p class="eyebrow">Preparación de la sorpresa</p><h2>Elige el escondite</h2><p>Este panel es para quien prepara el regalo. Crea un enlace distinto para Andrea.</p>
+<label for="place">Lugar</label><select id="place"></select><div id="custom" hidden><label for="customRiddle">Adivinanza</label><textarea id="customRiddle"></textarea><label for="customAnswer">Respuesta (separa alternativas con comas)</label><input id="customAnswer"><label for="customHint">Pista adicional</label><input id="customHint"></div>
+<button id="copy">Crear y copiar enlace</button><label for="share">Enlace para Andrea</label><input id="share" readonly><p id="copyStatus" class="small" aria-live="polite"></p><button class="secondary" id="preview">Probar sorpresa</button><p class="small">Los datos viajan en el enlace; no hay contraseña. No compartas este panel con Andrea.</p>
+</section>
+<div class="progress" id="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const places={
+ armario:{label:"Armario / ropero",riddle:"Tengo puertas, pero no soy una casa.\nGuardo tus prendas sin decir ni una palabra.\nEntre telas y perchas, sin hacer ruido,\ntu primer regalo se encuentra escondido.",answers:["armario","ropero","closet","guardarropa"],hint:"Aquí guardas la ropa que te pones para salir."},
+ sofa:{label:"Sofá",riddle:"Me buscas cuando quieres descansar,\nentre cojines te invito a soñar.\nNo tengo cama ni soy colchón,\npero hoy escondo una dulce ilusión.",answers:["sofa","sillon","sala","cojines"],hint:"Es el sitio perfecto para ver una película."},
+ cama:{label:"Cama",riddle:"Cada noche te espero sin hablar,\ny entre mis sueños te dejo descansar.\nHoy, además de abrazar tu cansancio,\nguardo un secreto en mi espacio.",answers:["cama","almohada","colchon","debajo de la cama"],hint:"Es donde duermes cada noche."},
+ nevera:{label:"Nevera",riddle:"Vivo en la cocina y siempre tengo frío.\nGuardo alimentos y refresco lo que es mío.\nAbre mi puerta, no tengas temor,\nque hoy guardo algo lleno de amor.",answers:["nevera","frigorifico","refrigerador"],hint:"Tiene frío incluso en verano."},
+ zapatos:{label:"Zapatero",riddle:"Guardo compañeros que van de dos en dos,\nrecorren las calles, pero aquí dicen adiós.\nCuando vuelves a casa descansan juntitos,\ny hoy custodian uno de tus regalitos.",answers:["zapatero","zapatos","mueble de zapatos"],hint:"Aquí descansan tus zapatos."},
+ cocina:{label:"Cocina",riddle:"Entre platos, aromas y algún cucharón,\nse preparan delicias con mucho corazón.\nHoy no busques recetas ni nada que comer,\nbusca un regalo que te hará sonreír y sorprender.",answers:["cocina"],hint:"Es donde preparas la comida."}
+};
+let params=new URLSearchParams(location.hash.slice(1));let selected=places[params.get("lugar")]||places.armario;
+if(params.get("r")&&params.get("a"))selected={riddle:params.get("r"),answers:params.get("a").split(","),hint:params.get("h")||"Piensa en los lugares de la casa."};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").trim().replace(/\s+/g," ");
+function show(id){document.querySelectorAll(".step").forEach(x=>x.classList.toggle("active",x.id===id));let idx=["welcome","hunt","found","finish"].indexOf(id);$("progress").hidden=idx<0;document.querySelectorAll(".progress i").forEach((el,i)=>el.classList.toggle("on",i<=idx));window.scrollTo(0,0)}
+$("riddle").textContent=selected.riddle;
+$("start").onclick=()=>{show("hunt");burst(100)};$("hint").onclick=()=>$("feedback").textContent=selected.hint;
+let attempts=0;$("guessForm").onsubmit=e=>{e.preventDefault();const g=norm($("guess").value).replace(/^(el|la|los|las|un|una) /,"");if(selected.answers.some(a=>norm(a)===g)){show("found");burst(200)}else{$("feedback").textContent=++attempts>1?selected.hint:"¡Casi, detective! Sigue pensando 💕";}};
+$("opened").onclick=()=>{show("finish");burst(240)};$("again").onclick=()=>burst(200);
+for(const [key,value] of Object.entries(places))$("place").add(new Option(value.label,key));$("place").add(new Option("Otro lugar (personalizado)","otro"));
+$("place").onchange=()=>{$("custom").hidden=$("place").value!=="otro";$("share").value="";$("copyStatus").textContent=""};
+function link(){let u=new URL(location.href);u.search="";let p=new URLSearchParams();if($("place").value==="otro"){const r=$("customRiddle").value.trim(),a=$("customAnswer").value.trim();if(!r||!a){$("copyStatus").textContent="Escribe una adivinanza y su respuesta.";return null}p.set("r",r);p.set("a",a);p.set("h",$("customHint").value.trim())}else p.set("lugar",$("place").value);u.hash=p.toString();$("share").value=u.href;return u.href}
+$("copy").onclick=async()=>{let u=link();if(!u)return;try{await navigator.clipboard.writeText(u);$("copyStatus").textContent="¡Enlace copiado! Envíalo cuando sea el momento."}catch{$("share").select();$("copyStatus").textContent="Copia el enlace del campo de arriba."}};$("preview").onclick=()=>{let u=link();if(u)location.href=u;location.reload()};
+if(new URLSearchParams(location.search).has("preparar"))show("setup");
+let canvas=$("confetti"),ctx=canvas.getContext("2d"),particles=[],running=false;function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener("resize",resize);
+function burst(n){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let colors=["#ff91ba","#ffdb83","#fff3df","#a88cff","#8be6d6"];for(let i=0;i<n;i++)particles.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*17,vy:-Math.random()*15-4,a:Math.random()*6,w:4+Math.random()*6,h:5+Math.random()*9,c:colors[i%colors.length],life:0});if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(){ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.y<innerHeight+30&&p.life<200);for(let p of particles){p.vy+=.19;p.vx*=.995;p.x+=p.vx;p.y+=p.vy;p.a+=.07;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}if(particles.length)requestAnimationFrame(tick);else running=false}
+if(!new URLSearchParams(location.search).has("preparar"))burst(100);
+</script>
+</body></html>
