@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#40142e">
-<title>Una sorpresa para ti ✨</title>
+<title>La cuenta atrás de Andrea ✨</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--cream:#fff2e1;--pink:#ff8bae;--gold:#ffda8b}
 body{margin:0;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 20% 5%,#8d2856 0,transparent 47%),radial-gradient(ellipse at 90% 85%,#674291 0,transparent 45%),#231326;color:var(--cream);font-family:system-ui,-apple-system,sans-serif;padding:24px 16px}
@@ -17,17 +17,19 @@ button{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient
 .riddle{white-space:pre-line;font-family:Georgia,serif;font-size:clamp(1.13rem,4.8vw,1.43rem);line-height:1.65;border:1px dashed #ffc9b66b;padding:22px 14px;border-radius:22px;background:#1e102b4d;color:#fff4db}
 input,select,textarea{width:100%;background:#29172c;border:1px solid #ffcada64;color:#fff4f3;padding:13px;border-radius:13px;font:inherit;margin:7px 0 4px} textarea{min-height:125px;resize:vertical}label{display:block;text-align:left;font-size:.86rem;color:#ffdbbe;margin-top:12px}.feedback{min-height:24px;font-size:.88rem;color:#ffcfb3}.balloon{position:fixed;width:65px;height:85px;border-radius:50% 50% 46% 46%;background:radial-gradient(ellipse at 30% 23%,#ffffff90 0,transparent 25%),var(--c);box-shadow:inset -9px -10px 18px #54204139;z-index:1;opacity:.78;animation:sway 4s ease-in-out infinite alternate}.balloon:after{content:"";position:absolute;top:100%;left:50%;height:65px;border-left:1px solid #fbe0d0a1}.b1{left:4%;top:9%;--c:#e378a7;transform:rotate(-15deg)}.b2{right:4%;top:18%;--c:#edb968;animation-delay:-1s}.b3{left:7%;bottom:10%;--c:#ae86e0;animation-delay:-2s}.b4{right:5%;bottom:6%;--c:#f48d95;animation-delay:-3s}@keyframes sway{to{translate:0 -16px;rotate:7deg}}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}.heart{color:#ff95b7;font-size:2rem}.progress{display:flex;justify-content:center;gap:7px;margin:22px auto 0}.progress i{height:5px;width:27px;border-radius:10px;background:#ffffff25}.progress i.on{background:#ffcb98}
+.countdown{margin:0 0 25px;padding:15px 10px 12px;border:1px solid #ffd3b54d;border-radius:22px;background:#1a102a65;box-shadow:inset 0 0 25px #ff8bae0b}.countdown p{margin:0 0 11px;font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--gold);font-weight:800}.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.clock div{padding:10px 2px 8px;border:1px solid #ffdb9a34;border-radius:13px;background:linear-gradient(155deg,#ffdfb91c,#e39ad415)}.clock strong{display:block;color:#ffe0a2;font-size:clamp(1.5rem,6.8vw,2.4rem);font-variant-numeric:tabular-nums;line-height:1.05;font-weight:800}.clock span{display:block;font-size:.63rem;margin-top:6px;color:#f6cbdb;letter-spacing:.02em}.countdown .date{margin:10px 0 0;font-size:.68rem;color:#e5bed5;letter-spacing:.08em}.countdown[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div aria-hidden="true" class="balloon b1"></div><div aria-hidden="true" class="balloon b2"></div><div aria-hidden="true" class="balloon b3"></div><div aria-hidden="true" class="balloon b4"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <main>
+<div class="countdown" id="countdown" role="timer" aria-label="Cuenta atrás para el cumpleaños"><p id="clockLabel">La cuenta atrás para tu gran día</p><div class="clock"><div><strong id="days">--</strong><span>Días</span></div><div><strong id="hours">--</strong><span>Horas</span></div><div><strong id="minutes">--</strong><span>Minutos</span></div><div><strong id="seconds">--</strong><span>Segundos</span></div></div><p class="date">12 de diciembre de 2026 · 00:00</p></div>
 <section class="step active" id="welcome">
 <p class="eyebrow">Una misión especial · Regalo 01</p><div class="cake" aria-hidden="true">🎂</div>
-<h1>¡Feliz cumple,<em>Andrea!</em></h1>
-<p>Hoy la casa esconde algo especial para ti. Pero antes de abrir tu primer regalo, tendrás que demostrar tus habilidades de detective.</p>
-<p>¿Lista para comenzar esta pequeña aventura?</p><button id="start">¡Que empiece la fiesta! 🎉</button>
+<h1 id="greeting">La víspera de tu gran día,<em>Andrea</em></h1>
+<p>Todavía no es tu cumpleaños, pero ¿quién dijo que había que esperar al día 12 para empezar a consentirte? Tu primer regalo ya está escondido en casa. Tendrás que demostrar tus habilidades de detective.</p>
+<p>¿Lista para comenzar esta pequeña aventura?</p><button id="start">¡Comenzar la primera misión! 🎉</button>
 <p class="small">Con mucho amor, de alguien que te quiere muchísimo.</p>
 </section>
 <section class="step" id="hunt">
@@ -36,10 +38,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <div id="feedback" class="feedback" aria-live="polite"></div><button class="secondary" id="hint">Necesito una ayudita</button>
 </section>
 <section class="step" id="found">
-<p class="eyebrow">¡Misión cumplida!</p><div class="cake" aria-hidden="true">🥳</div><h2>¡Lo has descubierto!</h2><p>Tu primer regalo te espera. Ve a buscarlo al lugar que acabas de adivinar.</p><p>Que este cumpleaños esté lleno de sonrisas, aventuras y momentos bonitos juntos. Te quiero.</p>
+<p class="eyebrow">¡Misión cumplida!</p><div class="cake" aria-hidden="true">🥳</div><h2>¡Lo has descubierto!</h2><p>Tu primer regalo te espera. Ve a buscarlo al lugar que acabas de adivinar.</p><p>Esto es solo un adelanto de todos los momentos bonitos que quiero vivir contigo. Te quiero.</p>
 <button id="opened">¡Encontré mi regalo! 💝</button></section>
 <section class="step" id="finish">
-<p class="eyebrow">El mejor día es el tuyo</p><div class="cake" aria-hidden="true">💖</div><h2>¡Feliz cumpleaños!</h2><p>Este es solo el comienzo de las sorpresas. Disfruta tu día, mi amor.</p><button id="again">Más confeti 🎊</button><p class="small">Hecho especialmente para ti.</p>
+<p class="eyebrow">El mejor día es el tuyo</p><div class="cake" aria-hidden="true">💖</div><h2 id="finalGreeting">¡La celebración apenas comienza!</h2><p id="finalMessage">Primer regalo desbloqueado. Aún falta para tu gran día y ya estamos celebrando. Esto es solo el comienzo, mi amor.</p><button id="again">Más confeti 🎊</button><p class="small">Hecho especialmente para ti.</p>
 </section>
 <section class="step" id="setup">
 <p class="eyebrow">Preparación de la sorpresa</p><h2>Elige el escondite</h2><p>Este panel es para quien prepara el regalo. Crea un enlace distinto para Andrea.</p>
@@ -61,7 +63,7 @@ const places={
 let params=new URLSearchParams(location.hash.slice(1));let selected=places[params.get("lugar")]||places.armario;
 if(params.get("r")&&params.get("a"))selected={riddle:params.get("r"),answers:params.get("a").split(","),hint:params.get("h")||"Piensa en los lugares de la casa."};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").trim().replace(/\s+/g," ");
-function show(id){document.querySelectorAll(".step").forEach(x=>x.classList.toggle("active",x.id===id));let idx=["welcome","hunt","found","finish"].indexOf(id);$("progress").hidden=idx<0;document.querySelectorAll(".progress i").forEach((el,i)=>el.classList.toggle("on",i<=idx));window.scrollTo(0,0)}
+function show(id){$("countdown").hidden=id==="setup";document.querySelectorAll(".step").forEach(x=>x.classList.toggle("active",x.id===id));let idx=["welcome","hunt","found","finish"].indexOf(id);$("progress").hidden=idx<0;document.querySelectorAll(".progress i").forEach((el,i)=>el.classList.toggle("on",i<=idx));window.scrollTo(0,0)}
 $("riddle").textContent=selected.riddle;
 $("start").onclick=()=>{show("hunt");burst(100)};$("hint").onclick=()=>$("feedback").textContent=selected.hint;
 let attempts=0;$("guessForm").onsubmit=e=>{e.preventDefault();const g=norm($("guess").value).replace(/^(el|la|los|las|un|una) /,"");if(selected.answers.some(a=>norm(a)===g)){show("found");burst(200)}else{$("feedback").textContent=++attempts>1?selected.hint:"¡Casi, detective! Sigue pensando 💕";}};
@@ -74,6 +76,9 @@ if(new URLSearchParams(location.search).has("preparar"))show("setup");
 let canvas=$("confetti"),ctx=canvas.getContext("2d"),particles=[],running=false;function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener("resize",resize);
 function burst(n){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let colors=["#ff91ba","#ffdb83","#fff3df","#a88cff","#8be6d6"];for(let i=0;i<n;i++)particles.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*17,vy:-Math.random()*15-4,a:Math.random()*6,w:4+Math.random()*6,h:5+Math.random()*9,c:colors[i%colors.length],life:0});if(!running){running=true;requestAnimationFrame(tick)}}
 function tick(){ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.y<innerHeight+30&&p.life<200);for(let p of particles){p.vy+=.19;p.vx*=.995;p.x+=p.vx;p.y+=p.vy;p.a+=.07;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}if(particles.length)requestAnimationFrame(tick);else running=false}
+const birthday=Date.parse("2026-12-12T00:00:00+01:00");let birthdayReached=false;
+function countdown(){const remaining=Math.max(0,Math.ceil((birthday-Date.now())/1000));const vals=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];["days","hours","minutes","seconds"].forEach((id,i)=>{$(id).textContent=String(vals[i]).padStart(2,"0")});if(remaining===0&&!birthdayReached){birthdayReached=true;$("clockLabel").textContent="¡Ya llegó tu gran día!";$("greeting").innerHTML="¡Feliz cumpleaños,<em>Andrea!</em>";$("welcome").querySelectorAll("p")[1].textContent="¡Hoy es tu cumpleaños! Tu primer regalo te espera escondido en casa. ¿Lista para encontrarlo?";$("finalGreeting").textContent="¡Feliz cumpleaños!";$("finalMessage").textContent="Que hoy esté lleno de alegrías y nuevas sorpresas. Te quiero, mi amor.";if(!new URLSearchParams(location.search).has("preparar"))burst(220)}}
+countdown();setInterval(countdown,250);
 if(!new URLSearchParams(location.search).has("preparar"))burst(100);
 </script>
 </body></html>
